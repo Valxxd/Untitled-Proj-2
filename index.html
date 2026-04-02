@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Decision Helper</title>
+    <meta name="description" content="Help figure out what to do next based on your mood, time, and energy level.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-animation"></div>
+
+    <main class="glass-panel">
+        <header>
+            <h1>Decision Helper</h1>
+            <p>Tell me how you feel, I'll tell you what to do.</p>
+        </header>
+
+        <form id="decision-form">
+            <div class="input-group">
+                <label for="mood">Current Mood</label>
+                <div class="select-wrapper">
+                    <select id="mood" name="mood" required>
+                        <option value="" disabled selected>Select your mood</option>
+                        <option value="Focused">Focused</option>
+                        <option value="Tired">Tired</option>
+                        <option value="Bored">Bored</option>
+                        <option value="Stressed">Stressed</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="time">Available Time</label>
+                <div class="select-wrapper">
+                    <select id="time" name="time" required>
+                        <option value="" disabled selected>Select available time</option>
+                        <option value="5">5 mins</option>
+                        <option value="15">15 mins</option>
+                        <option value="30">30 mins</option>
+                        <option value="60">1 hour+</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="energy">Energy Level</label>
+                <div class="select-wrapper">
+                    <select id="energy" name="energy" required>
+                        <option value="" disabled selected>Select energy level</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="cta-button" id="submit-btn" aria-label="Get Suggestion">Get Suggestion</button>
+        </form>
+
+        <div id="results-container" class="hidden">
+            <h2>Suggested Activities</h2>
+            <ul id="suggestions-list">
+                <!-- Suggestions will be populated here -->
+            </ul>
+            <div class="action-buttons">
+                <button id="try-again-btn" class="secondary-button" aria-label="Try Again">Try Again</button>
+                <button id="reset-btn" class="tertiary-button" aria-label="Start Over">Start Over</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
